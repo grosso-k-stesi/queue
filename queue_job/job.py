@@ -280,7 +280,7 @@ class Job:
                         uuid = %s
                         AND state='started'
                 )
-            FOR UPDATE;
+            FOR NO KEY UPDATE SKIP LOCKED;
         """,
             [self.uuid],
         )
